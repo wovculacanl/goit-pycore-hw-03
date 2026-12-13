@@ -83,7 +83,7 @@ def normalize_phone(phone_number: str) -> str:
     # Remove all characters except digits
     sanitized_number = re.sub(r'\D', '', phone_cleaned)
     
-    # Check if the number starts with '+', and fix the prefix
+    # Add the international code prefix.
 
     if not has_plus:
         if sanitized_number.startswith('380'):

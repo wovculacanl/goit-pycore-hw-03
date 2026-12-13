@@ -1,6 +1,6 @@
 # Homework: Python Core 3.0 - Module 3
 
-This repository contains a set of scripts completed as part of a hands-on project to learn the basics of Python. The project consists of 4 separate tasks that demonstrate working with built-in modules, exception handling, and user interaction.
+This repository contains a set of scripts completed as part of a hands-on project to learn the basics of Python. The project consists of 3 separate tasks that demonstrate working with built-in modules, exception handling, and user interaction.
 
 ## Project structure
 
@@ -40,11 +40,11 @@ The script contains the function `get_numbers_ticket(min, max, quantity)`, which
 
 **Test usage of the function:**
 ```python
-lottery_numbers = get_numbers_ticket(1, 36, 6)
+lottery_numbers = get_numbers_ticket(1, 49, 6)
 print("Ваші лотерейні числа:", lottery_numbers)
 ```
 ```bash
-Ваші лотерейні числа: [4, 15, 23, 28, 37, 45]
+Ваші лотерейні числа: [8, 12, 16, 18, 20, 48]
 ```
 
 ### Task 3: Normalizing phone numbers (`task_03.py`)
@@ -59,8 +59,9 @@ The script contains the function `normalize_phone(phone_number)`, which sanitize
 
 **Example of use:**
 ```python
-raw_number = "067\\t123 4567",
-    "(095) 234-5678\\n",
+raw_numbers = [
+    "067\t123 4567",
+    "(095) 234-5678\n",
     "+380 44 123 4567",
     "380501234567",
     "    +38(050)123-32-34",
@@ -68,12 +69,12 @@ raw_number = "067\\t123 4567",
     "(050)8889900",
     "38050-111-22-22",
     "38050 111 22 11   "
-sanitized_number = normalize_phone(raw_number)
-print(sanitized_number)
+]
+sanitized_numbers = [normalize_phone(num) for num in raw_numbers]
+print("Нормалізовані номери телефонів для SMS-розсилки:", sanitized_numbers)
+
 ```
 
 ```bash
 Нормалізовані номери телефонів для SMS-розсилки: ['+380671234567', '+380952345678', '+380441234567', '+380501234567', '+380501233234', '+380503451234', '+380508889900', '+380501112222', '+380501112211']
 ```
-
-The development history with commits can be found at the link - https://github.com/wovculacanl/pythonDataScience/tree/goit-algo-hw-03

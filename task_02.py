@@ -48,14 +48,16 @@ import random
 def get_numbers_ticket(min: int, max: int, quantity: int) -> list:
 
     """
-    Validate input parameters and  return  empty list if parameters are invalid.
     Generates a set of unique random numbers for a lottery ticket.
     Returns: A sorted list of unique random numbers within the specified range.
-   
+    Validate input parameters and return empty list if parameters are invalid.
     """
     
-    # Validate input parameters
+    # Validate parameter types
+    if not all(isinstance(x, int) for x in (min, max, quantity)):
+        return []
 
+    # Validate parameter ranges
     if min < 1 or max > 1000 or quantity < 1 or quantity > (max - min + 1):
         return []
 
