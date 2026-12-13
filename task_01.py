@@ -1,4 +1,3 @@
-
 '''
 
 Перше завдання
@@ -34,6 +33,7 @@ import datetime
 
 # --- Main function block ---
 
+
 def get_days_from_today(date: str) -> int | None:
     '''
     Calculates the number of days between a given date and the current date.
@@ -41,37 +41,31 @@ def get_days_from_today(date: str) -> int | None:
 
     '''
     try:
-
         # Convert user input to a datetime.date object and calculate the difference in days
-        
         target_date = datetime.datetime.strptime(date, '%Y-%m-%d').date()
         today = datetime.date.today()
         difference = today - target_date  # According to the condition — if the given date is later than the current date, the result must be negative.
         return difference.days
-        
-        # If the date format is invalid, a ValueError is raised, and the function returns None and the code continues execution
-
-    except ValueError:
-        return None 
+    except (ValueError, TypeError):
+         # If the date format or type is invalid, return None
+        return None
 
 # --- User interaction block ---
+
 
 if __name__ == "__main__":
     user_input = input("Введіть дату в форматі 'РРРР-ММ-ДД': ")
 
     while True:
-
         # To re-ask the user for the date if the date format is incorrect
-
         result = get_days_from_today(user_input)
-        
         if result is not None:
             print(f"Різниця у днях складає: {result}")
             break
         else:
             print("Некоректний формат дати. Будь ласка, використовуйте формат 'РРРР-ММ-ДД'.")
             print("-" * 100)
-            user_input = input("Введіть дату в форматі 'РРРР-ММ-ДД' щe раз: ")
+            user_input = input("Введіть дату в форматі 'РРРР-ММ-ДД' ще раз: ")
 
 
 
